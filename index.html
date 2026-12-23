@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tải EasyPOS</title>
+<meta name="theme-color" content="#0074BD">
+<link rel="icon" href="logo.png">
+<style>
+  :root{--brand:#0074bd;--ink:#14263a;--muted:#6b7c8d;--line:#dbe6f0}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+    background:linear-gradient(160deg,#eaf4fb 0%,#fff 55%)}
+  .card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 24px;
+    text-align:center;box-shadow:0 12px 40px rgba(0,116,189,.12)}
+  .logo{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  h1{margin:16px 0 4px;font-size:24px}
+  .sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+  .status{margin:0 0 20px;font-size:15px;min-height:22px}
+  .btn{display:block;width:100%;padding:15px 16px;margin-top:12px;border-radius:14px;border:1px solid var(--brand);
+    font-size:16px;font-weight:700;text-decoration:none;color:var(--brand);background:#fff}
+  .btn small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+  .btn.primary{background:var(--brand);color:#fff}
+  .spin{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid var(--line);
+    border-top-color:var(--brand);border-radius:50%;animation:s .8s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .note{margin-top:20px;color:var(--muted);font-size:12.5px;line-height:1.5}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="logo.png" alt="EasyPOS">
+  <h1>EasyPOS</h1>
+  <p class="sub">Phần mềm bán hàng cho Android</p>
+  <p class="status" id="status"><span class="spin"></span>Đang chọn bản phù hợp với máy của bạn…</p>
+
+  <a class="btn" id="modern" href="https://github.com/MinhTung263/easypos-apk/releases/latest/download/easypos-modern.apk">
+    Tải cho Android 7.0 trở lên<small>Điện thoại, máy tính bảng, máy POS</small></a>
+  <a class="btn" id="t1g" href="https://github.com/MinhTung263/easypos-apk/releases/latest/download/easypos-t1g.apk">
+    Tải cho Sunmi T1-G<small>Android đời thấp</small></a>
+
+  <p class="note">Tải xong, mở file vừa tải và bật <b>Cho phép cài từ nguồn này</b> nếu máy hỏi.<br>
+  Cài một lần, về sau app tự báo khi có bản mới.</p>
+</main>
+<script>
+(function () {
+  var MODERN = document.getElementById('modern'), T1G = document.getElementById('t1g'), S = document.getElementById('status');
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+
+  function finish(version) {
+    if (!isAndroid) {
+      S.textContent = 'Hãy mở trang này (hoặc quét mã QR) trên máy Android cần cài.';
+      return;
+    }
+    var low = version > 0 && version < 7;
+    var pick = low ? T1G : MODERN, other = low ? MODERN : T1G;
+    if (version > 0) {
+      S.innerHTML = 'Máy của bạn dùng <b>Android ' + version + '</b>. Đang tải bản phù hợp…';
+      pick.classList.add('primary');
+      other.classList.add('hide');
+      setTimeout(function () { location.href = pick.href; }, 900);
+    } else {
+      // Không đọc được phiên bản Android: để người dùng tự chọn.
+      S.textContent = 'Chọn bản đúng với máy của bạn:';
+    }
+  }
+
+  var m = ua.match(/Android\s+([0-9]+)/i);
+  var fromUa = m ? parseInt(m[1], 10) : 0;
+  // Chrome mới "đóng băng" số Android trong User-Agent (luôn là 10): hỏi thêm userAgentData để lấy số thật.
+  if (isAndroid && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    navigator.userAgentData.getHighEntropyValues(['platformVersion']).then(function (v) {
+      var n = parseInt(String(v.platformVersion || '').split('.')[0], 10);
+      finish(n > 0 ? n : fromUa);
+    }, function () { finish(fromUa); });
+  } else {
+    finish(fromUa);
+  }
+})();
+</script>
+</body>
+</html>

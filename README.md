@@ -5,30 +5,24 @@
 **Phần mềm bán hàng EasyPOS cho Android: tải về, cài một lần, tự cập nhật về sau.**
 
 [![Bản mới nhất](https://img.shields.io/github/v/release/MinhTung263/easypos-apk?label=b%E1%BA%A3n%20m%E1%BB%9Bi%20nh%E1%BA%A5t&color=0074BD&style=for-the-badge)](https://github.com/MinhTung263/easypos-apk/releases/latest)
-[![Android](https://img.shields.io/badge/Android-6.0%20%7C%207.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#yêu-cầu-thiết-bị)
+[![Android](https://img.shields.io/badge/Android-%C4%91%E1%BB%9Di%20th%E1%BA%A5p%20%7C%207.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#yêu-cầu-thiết-bị)
 
 <br>
 
 ### Quét mã để tải
 
-<table>
-<tr>
-<td align="center" width="340">
-<img src="qr-android7plus.png" width="260" alt="Mã QR tải EasyPOS cho Android 7 trở lên"><br>
-<b>Android 7.0 trở lên</b><br>
-<sub>Điện thoại, máy tính bảng, máy POS</sub><br><br>
-<a href="https://github.com/MinhTung263/easypos-apk/releases/latest/download/easypos-modern.apk"><img src="https://img.shields.io/badge/T%E1%BA%A2I%20APK-Android%207%2B-0074BD?style=for-the-badge&logo=android&logoColor=white" alt="Tải APK Android 7+"></a>
-</td>
-<td align="center" width="340">
-<img src="qr-t1g.png" width="260" alt="Mã QR tải EasyPOS cho Sunmi T1-G"><br>
-<b>Sunmi T1-G</b><br>
-<sub>Android 6.0 (bản riêng cho T1-G)</sub><br><br>
-<a href="https://github.com/MinhTung263/easypos-apk/releases/latest/download/easypos-t1g.apk"><img src="https://img.shields.io/badge/T%E1%BA%A2I%20APK-Sunmi%20T1--G-0074BD?style=for-the-badge&logo=android&logoColor=white" alt="Tải APK Sunmi T1-G"></a>
-</td>
-</tr>
-</table>
+<a href="https://minhtung263.github.io/easypos-apk/"><img src="qr-easypos.gif" width="300" alt="Mã QR tải EasyPOS, tự chọn bản phù hợp với máy"></a>
 
-<sub>Quét bằng camera điện thoại, file APK sẽ tải về ngay. Mã luôn trỏ tới bản mới nhất nên không cần in lại.<br>Chọn đúng loại máy: bản T1-G chỉ chạy trên Android 6, bản Android 7+ không chạy trên Android 6.</sub>
+**Một mã QR cho mọi máy Android.** Trang tải tự nhận ra máy của bạn dùng Android đời nào và tải đúng bản.
+
+<a href="https://minhtung263.github.io/easypos-apk/"><img src="https://img.shields.io/badge/T%E1%BA%A2I%20EASYPOS-0074BD?style=for-the-badge&logo=android&logoColor=white" alt="Tải EasyPOS"></a>
+
+<sub>Quét bằng camera điện thoại. Mã luôn dẫn tới bản mới nhất nên không cần in lại.</sub>
+
+| Loại máy | Bản được tải |
+|:---:|:---:|
+| Android 7.0 trở lên (điện thoại, máy tính bảng, máy POS) | `easypos-modern.apk` |
+| Sunmi T1-G (Android đời thấp) | `easypos-t1g.apk` |
 
 </div>
 
@@ -38,7 +32,7 @@
 
 | Bước | Thao tác |
 |:---:|---|
-| **1** | Quét mã QR (hoặc bấm nút **Tải APK**) đúng với loại máy của bạn. |
+| **1** | Quét mã QR (hoặc bấm nút **Tải EasyPOS**). Trang tải tự chọn đúng bản cho máy. |
 | **2** | Mở file `.apk` vừa tải (trong thông báo hoặc thư mục *Tải xuống*). |
 | **3** | Nếu máy hỏi, bật **Cho phép cài ứng dụng từ nguồn này** rồi quay lại bấm **Cài đặt**. |
 | **4** | Mở EasyPOS và đăng nhập như bình thường. |
@@ -56,7 +50,7 @@ Chỉ cần cài **một lần**. Khi có bản mới, EasyPOS tự báo trong a
 | Thiết bị | Hệ điều hành | Trạng thái |
 |---|---|---|
 | Điện thoại, máy tính bảng, máy POS Android | Android 7.0 trở lên | Có sẵn |
-| Sunmi T1-G | Android 6.0 | Bản riêng cho T1-G (có khi phát hành) |
+| Sunmi T1-G | Android đời thấp | Bản riêng cho T1-G |
 
 > Cần khoảng **300 MB** trống để tải và cài đặt.
 
