@@ -1,0 +1,28 @@
+name: Công khai bản cài tay khi Google Play phát hành xong
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"     # GitHub có thể trễ vài phút
+  workflow_dispatch: {}
+
+permissions:
+  contents: write              # chỉ để chuyển pre-release thành bản mới nhất
+
+concurrency:
+  group: promote-on-play
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    # Chưa cấu hình khoá Play thì bỏ qua, không báo lỗi.
+    if: ${{ vars.PLAY_ENABLED == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet google-auth requests
+      - run: python scripts/promote_on_play.py
+        env:
+          PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
