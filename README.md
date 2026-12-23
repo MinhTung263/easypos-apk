@@ -1,5 +1,11 @@
 # EasyPOS APK (bản thử)
 
+**Quét mã để tải bản mới nhất** (trang Release, chọn file đúng loại máy):
+
+<img src="qr-latest.png" width="220" alt="QR tải EasyPOS">
+
+https://github.com/MinhTung263/easypos-apk/releases/latest
+
 | File | Máy | Phiên bản | SHA-256 |
 |---|---|---|---|
 | pos-sunmi-t1-5.12.3-300560.apk | Sunmi T1-G (Android 6) | 5.12.3 (300560) | d38afde827346318f4761fcb9324853b05f9960b55a4e41a7b9fc825f108ba9e |
