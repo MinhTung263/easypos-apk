@@ -50,6 +50,25 @@
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
 
+  // Tên file có số bản (vd EasyPOS-v5.12.3-400568.apk) không trùng giữa các lần tải. Lấy từ Release mới nhất;
+  // lỗi mạng / hết lượt gọi API thì dùng link tên cố định (vẫn tải được).
+  var resolved = fetch('https://api.github.com/repos/MinhTung263/easypos-apk/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      rel.assets.forEach(function (a) {
+        var n = a.name.toLowerCase();
+        if (!/^easypos-.*\.apk$/.test(n) || n === 'easypos-modern.apk' || n === 't1g.apk' || n === 'easypos-t1g.apk') return;
+        (/legacy|t1g/.test(n) ? T1G : MODERN).href = a.browser_download_url;
+      });
+    })
+    .catch(function () {});
+
+  function go(el) {
+    var timeout = new Promise(function (ok) { setTimeout(ok, 2500); });
+    Promise.race([resolved, timeout]).then(function () { location.href = el.href; });
+  }
+
   function finish(version) {
     if (!isAndroid) {
       S.textContent = 'Hãy mở trang này (hoặc quét mã QR) trên máy Android cần cài.';
@@ -61,7 +80,7 @@
       S.innerHTML = 'Máy của bạn dùng <b>Android ' + version + '</b>. Đang tải bản phù hợp…';
       pick.classList.add('primary');
       other.classList.add('hide');
-      setTimeout(function () { location.href = pick.href; }, 900);
+      setTimeout(function () { go(pick); }, 700);
     } else {
       // Không đọc được phiên bản Android: để người dùng tự chọn.
       S.textContent = 'Chọn bản đúng với máy của bạn:';
