@@ -22,7 +22,7 @@
 | Loại máy | Bản được tải |
 |:---:|:---:|
 | Android 7.0 trở lên (điện thoại, máy tính bảng, máy POS) | `easypos-modern.apk` |
-| Sunmi T1-G (Android đời thấp) | `easypos-t1g.apk` |
+| Máy Android đời thấp (dưới Android 7) | `easypos-t1g.apk` |
 
 </div>
 
@@ -50,7 +50,7 @@ Chỉ cần cài **một lần**. Khi có bản mới, EasyPOS tự báo trong a
 | Thiết bị | Hệ điều hành | Trạng thái |
 |---|---|---|
 | Điện thoại, máy tính bảng, máy POS Android | Android 7.0 trở lên | Có sẵn |
-| Sunmi T1-G | Android đời thấp | Bản riêng cho T1-G |
+| Máy Android đời thấp | Dưới Android 7 | Bản riêng cho máy đời thấp |
 
 > Cần khoảng **300 MB** trống để tải và cài đặt.
 
