@@ -23,8 +23,8 @@
 
 | Loại máy | Tên file tải về |
 |:---:|:---:|
-| Android 7.0 trở lên (điện thoại, máy tính bảng, máy POS) | `EasyPOS-v5.12.3-400568.apk` |
-| Máy Android đời thấp (dưới Android 7) | `EasyPOS-v5.12.3-400568-legacy.apk` |
+| Android 7.0 trở lên (điện thoại, máy tính bảng, máy POS) | `EasyPOS-v<phiên bản>-<mã>.apk` |
+| Máy Android đời thấp (dưới Android 7) | `EasyPOS-v<phiên bản>-<mã>-legacy.apk` |
 
 </div>
 
@@ -73,7 +73,7 @@ Có thể, nếu hai bản cùng chữ ký và bản cài sau có số phiên b�
 <details>
 <summary><b>Tôi cần bản cũ hơn?</b></summary>
 
-Xem danh sách tại [Releases](https://github.com/MinhTung263/easypos-apk/releases). Mỗi bản có file riêng, tên có kèm số phiên bản (ví dụ `EasyPOS-v5.12.3-400568.apk`), nên các lần tải không bị trùng tên.
+Xem danh sách tại [Releases](https://github.com/MinhTung263/easypos-apk/releases). Mỗi bản có file riêng, tên có kèm số phiên bản (dạng `EasyPOS-v<phiên bản>-<mã>.apk`), nên các lần tải không bị trùng tên.
 </details>
 
 ---
