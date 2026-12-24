@@ -1,0 +1,102 @@
+name: Phát hành bản cài tay
+
+# Bản cài tay được đăng sẵn ở dạng "chờ". Workflow này công khai nó:
+# QR + trang tải đổi sang bản đó, máy đã cài hiện "Có bản mới".
+#
+# CÁCH DÙNG (trên điện thoại hoặc máy tính, sau khi bấm phát hành trên Play Console):
+#   Actions > "Phát hành bản cài tay" > Run workflow > Run workflow.
+#   Mặc định công khai bản chờ mới nhất. Muốn chọn bản khác thì nhập tag (vd v5.12.3-400570).
+#
+# TỰ ĐỘNG (tuỳ chọn): đặt biến PLAY_ENABLED=true và secret PLAY_JSON_KEY thì cứ 5 phút
+# workflow tự công khai bản đã phát hành đủ 100% trên Google Play.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Bản cần công khai (để trống = bản chờ mới nhất)"
+        required: false
+        default: ""
+      xem_truoc:
+        description: "Chỉ xem trước, KHÔNG công khai"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phat-hanh
+  cancel-in-progress: false
+
+jobs:
+  bam-tay:
+    name: Công khai bản chờ
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chọn bản
+        id: chon
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TAG" ]; then
+            TAG="$(gh api "repos/$GH_REPO/releases?per_page=30" \
+              --jq '[.[] | select(.prerelease and (.draft | not))] | sort_by(.tag_name) | last | .tag_name // ""')"
+          fi
+          if [ -z "$TAG" ]; then
+            echo "### Không có bản nào đang chờ" >> "$GITHUB_STEP_SUMMARY"
+            echo "Hãy đăng bản mới bằng release.sh (hoặc scripts/sideload_release.sh) trước." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          REL="$(gh api "repos/$GH_REPO/releases/tags/$TAG")"
+          echo "$REL" | jq -e '.assets | map(.name) | index("latest.json")' >/dev/null \
+            || { echo "### Bản $TAG thiếu latest.json, không công khai" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          echo "$REL" | jq -e '.assets | map(.name) | any(test("\\.apk$"))' >/dev/null \
+            || { echo "### Bản $TAG thiếu file APK, không công khai" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Công khai
+        if: ${{ !inputs.xem_truoc }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.chon.outputs.tag }}
+        run: gh release edit "$TAG" --prerelease=false --draft=false --latest
+
+      - name: Tóm tắt
+        env:
+          TAG: ${{ steps.chon.outputs.tag }}
+          XEM_TRUOC: ${{ inputs.xem_truoc }}
+        run: |
+          {
+            if [ "$XEM_TRUOC" = "true" ]; then
+              echo "### Xem trước: sẽ công khai \`$TAG\`"
+              echo "Chưa thay đổi gì. Chạy lại và bỏ tick \"Chỉ xem trước\" để công khai."
+            else
+              echo "### Đã công khai \`$TAG\`"
+              echo "- Mã QR và trang tải đổi sang bản này sau khoảng 1 đến 2 phút."
+              echo "- Máy đã cài bản cài tay sẽ thấy **Có bản mới** khi mở app (kiểm tra mỗi 5 phút)."
+              echo ""
+              echo "Trang tải: https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  tu-dong:
+    name: Tự công khai khi Google Play phát hành xong
+    if: github.event_name == 'schedule' && vars.PLAY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet google-auth
+      - run: python scripts/promote_on_play.py
+        env:
+          PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
