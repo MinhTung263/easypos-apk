@@ -72,7 +72,7 @@ if (typeof document !== 'undefined') {
     if (done) {
       action = '<div class="msg good">Đã phát hành. QR và máy đã cài sẽ báo bản mới sau khoảng 1 đến 2 phút.</div>';
     } else if (!live) {
-      action = `<div class="actions"><a class="btn" href="${issueUrl(r.tag_name)}" target="_blank" rel="noopener">Phát hành</a>
+      action = `<div class="actions"><a class="btn primary" href="${issueUrl(r.tag_name)}" target="_blank" rel="noopener">Phát hành</a>
         <button class="btn ghost" data-id="${r.id}" data-tag="${esc(r.tag_name)}">Phát hành ngay bằng token</button></div><div class="msg" id="msg-${r.id}"></div>`;
     }
     return `<div class="card fresh">
