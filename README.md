@@ -4,7 +4,9 @@
 
 **Phần mềm bán hàng EasyPOS cho Android: tải về, cài một lần, tự cập nhật về sau.**
 
+<!-- Huy hiệu phiên bản: bỏ comment khi đã có bản phát hành
 [![Bản mới nhất](https://img.shields.io/github/v/release/MinhTung263/easypos-apk?label=b%E1%BA%A3n%20m%E1%BB%9Bi%20nh%E1%BA%A5t&color=0074BD&style=for-the-badge)](https://github.com/MinhTung263/easypos-apk/releases/latest)
+-->
 [![Android](https://img.shields.io/badge/Android-%C4%91%E1%BB%9Di%20th%E1%BA%A5p%20%7C%207.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#yêu-cầu-thiết-bị)
 
 [![Phát hành bản mới](https://img.shields.io/badge/PH%C3%81T%20H%C3%80NH%20B%E1%BA%A2N%20M%E1%BB%9AI-bấm%20vào%20đây-E8590C?style=for-the-badge)](https://minhtung263.github.io/easypos-apk/phat-hanh.html)
@@ -15,7 +17,7 @@
 
 <a href="https://minhtung263.github.io/easypos-apk/"><img src="qr-easypos.gif" width="300" alt="Mã QR tải EasyPOS, tự chọn bản phù hợp với máy"></a>
 
-<br><img src="https://img.shields.io/github/v/release/MinhTung263/easypos-apk?display_name=release&label=M%C3%A3%20QR%20%C4%91ang%20t%E1%BA%A3i%20b%E1%BA%A3n&color=0074BD&cacheSeconds=120" alt="Phiên bản mã QR đang trỏ tới">
+<!-- <br><img src="https://img.shields.io/github/v/release/MinhTung263/easypos-apk?display_name=release&label=M%C3%A3%20QR%20%C4%91ang%20t%E1%BA%A3i%20b%E1%BA%A3n&color=0074BD&cacheSeconds=120" alt="Phiên bản mã QR đang trỏ tới"> -->
 
 **Một mã QR cho mọi máy Android.** Trang tải tự nhận ra máy của bạn dùng Android đời nào và tải đúng bản.
 
