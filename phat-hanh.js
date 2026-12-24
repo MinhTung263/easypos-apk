@@ -4,6 +4,8 @@ const API = `https://api.github.com/repos/${REPO}`;
 // Tag vừa phát hành thành công: ẩn nút ngay (GitHub cập nhật chậm, tải lại danh sách có thể còn thấy "chờ").
 const released = new Set();
 
+const ICON_TRAY = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13.5 6.2 6.3A2 2 0 0 1 8.1 5h7.8a2 2 0 0 1 1.9 1.3l2.7 7.2"/><path d="M3.5 13.5v4a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4h-5.2a1 1 0 0 0-.9.6 3 3 0 0 1-5.8 0 1 1 0 0 0-.9-.6z"/></svg>';
+const ICON_WARN = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21 19.5H3z"/><path d="M12 10v4.2"/><path d="M12 17.1h.01"/></svg>';
 const TOKEN_KEY = 'easypos_release_token';
 
 function parseReleases(list) {
@@ -97,7 +99,7 @@ if (typeof document !== 'undefined') {
   function render({ live, pending }) {
     let html = '';
     if (pending.length) html += pending.map((r) => card(r, 'wait')).join('');
-    else html += empty('📦', live ? 'Chưa có bản nào đang chờ' : 'Chưa có bản nào');
+    else html += empty(ICON_TRAY, live ? 'Chưa có bản nào đang chờ' : 'Chưa có bản nào');
     if (live) html += '<h2>Đang phát hành</h2>' + card(live, 'live');
     $('app').innerHTML = html;
     document.querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', () => publish(b)));
@@ -141,5 +143,5 @@ if (typeof document !== 'undefined') {
   }
 
   $('today').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
-  load().then(render).catch((e) => { $('app').innerHTML = `<div class="card empty"><div class="ring">⚠️</div><b>Chưa tải được</b><span>${esc(e.message)}</span></div>`; });
+  load().then(render).catch((e) => { $('app').innerHTML = `<div class="card empty"><div class="ring">${ICON_WARN}</div><b>Chưa tải được</b><span>${esc(e.message)}</span></div>`; });
 }
