@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "▶ PHÁT HÀNH 5.12.3 (build 400571) · Thử hiển thị tên bản"
+        description: "▶ PHÁT HÀNH 5.12.3 (build 400571)"
         required: false
         default: "v5.12.3-400571"
       xem_truoc:
