@@ -35,7 +35,7 @@
   <h1>EasyPOS</h1>
   <p class="sub">Phần mềm bán hàng cho Android</p>
   <p class="sub" id="ver"></p>
-  <p class="status" id="status"><span class="spin"></span>Đang chọn bản phù hợp với máy của bạn…</p>
+  <p class="status" id="status"><span class="spin"></span>Đang chọn bản hợp với máy bạn…</p>
 
   <a class="btn" id="modern" href="https://github.com/MinhTung263/easypos-apk/releases/latest/download/easypos-modern.apk">
     Tải cho Android 7.0 trở lên<small>Điện thoại, máy tính bảng, máy POS</small></a>
@@ -72,7 +72,7 @@
         if (state === 'ok') { location.reload(); return; }
         state = 'none';
         var v0 = document.getElementById('ver');
-        if (v0) v0.textContent = 'Hiện chưa có bản phát hành';
+        if (v0) v0.textContent = 'Chưa có bản nào';
         showNone();
         return;
       }
@@ -98,7 +98,7 @@
 
   function showNone() {
     MODERN.classList.add('hide'); T1G.classList.add('hide');
-    S.textContent = 'Chưa có bản cài đặt. Vui lòng quay lại sau, trang sẽ tự cập nhật khi có bản đầu tiên.';
+    S.textContent = 'Chưa có bản nào để tải. Bạn quay lại sau nhé, có bản đầu tiên là trang tự đổi.';
   }
 
   function go(el) {
@@ -116,18 +116,18 @@
 
   function decide(version) {
     if (!isAndroid) {
-      S.textContent = 'Hãy mở trang này (hoặc quét mã QR) trên máy Android cần cài.';
+      S.textContent = 'Mở trang này trên máy Android cần cài (hoặc quét QR bằng máy đó).';
       return;
     }
     var low = version > 0 && version < 7;
     var pick = low ? T1G : MODERN, other = low ? MODERN : T1G;
     if (version > 0 && alreadyDownloaded()) {
       // Quét lại khi máy đã tải đúng bản này: không tự tải nữa (tránh file trùng "(1)" trong Tải xuống).
-      S.innerHTML = 'Máy này <b>đã tải bản mới nhất</b> rồi. Mở file trong mục <b>Tải xuống</b> để cài. Chỉ bấm nút bên dưới nếu cần tải lại.';
+      S.innerHTML = 'Máy này <b>tải bản mới nhất</b> rồi. Vào mục <b>Tải xuống</b>, mở file để cài. Cần tải lại thì bấm nút bên dưới.';
       pick.classList.add('primary');
       other.classList.add('hide');
     } else if (version > 0) {
-      S.innerHTML = 'Máy của bạn dùng <b>Android ' + version + '</b>. Đang tải bản phù hợp…';
+      S.innerHTML = 'Máy bạn chạy <b>Android ' + version + '</b>, đang tải bản đúng cho máy…';
       pick.classList.add('primary');
       other.classList.add('hide');
       setTimeout(function () { go(pick); }, 700);

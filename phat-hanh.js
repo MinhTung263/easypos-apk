@@ -47,7 +47,7 @@ if (typeof document !== 'undefined') {
     if (res.status === 403 || res.status === 429) {
       const reset = Number(res.headers.get('x-ratelimit-reset')) * 1000;
       const at = reset ? new Date(reset).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : 'ít phút nữa';
-      throw new Error(`GitHub tạm giới hạn lượt xem danh sách (mạng này dùng quá 60 lượt/giờ). Thử lại lúc ${at}, hoặc xem trên điện thoại.`);
+      throw new Error(`GitHub đang chặn tạm vì mạng này gọi quá nhiều (60 lượt mỗi giờ). Thử lại lúc ${at} nhé, hoặc mở bằng điện thoại.`);
     }
     if (!res.ok) throw new Error(`Không tải được danh sách (${res.status})`);
     return parseReleases(await res.json());
@@ -56,7 +56,7 @@ if (typeof document !== 'undefined') {
   // Mở sẵn issue "Phát hành <tag>": workflow công khai bản đó (chỉ chủ repo kích hoạt được), không cần token.
   function issueUrl(tag) {
     const t = encodeURIComponent('Phát hành ' + tag);
-    const b = encodeURIComponent('Bấm Submit new issue để công khai bản này. Workflow sẽ tự xử lý rồi đóng issue.');
+    const b = encodeURIComponent('Bấm Submit new issue là bản này được phát hành. Xong sẽ tự đóng.');
     return `https://github.com/${REPO}/issues/new?title=${t}&body=${b}`;
   }
 
@@ -69,7 +69,7 @@ if (typeof document !== 'undefined') {
       <div class="ver">${esc(v.name)} <small style="font-weight:600;color:var(--muted)">(build ${esc(v.code)})</small></div>
       <div class="meta">Đăng lúc ${date(r.created_at)}${sizeMb(r) ? ' · ' + sizeMb(r) : ''}</div>
       ${notes ? `<div class="notes"><b>Có gì mới:</b> ${esc(notes)}</div>` : ''}
-      ${(live || released.has(r.tag_name)) ? (released.has(r.tag_name) && !live ? '<div class="msg good">Đã phát hành, QR và thông báo cập nhật đổi sau 1 đến 2 phút.</div>' : '') : `<a class="go" href="${issueUrl(r.tag_name)}" target="_blank" rel="noopener">Phát hành bản ${esc(v.code)}<small>Không cần token: GitHub mở sẵn, bạn chỉ bấm Submit new issue</small></a><button class="alt" data-id="${r.id}" data-tag="${esc(r.tag_name)}">Hoặc phát hành ngay bằng token</button><div class="msg" id="msg-${r.id}"></div>`}
+      ${(live || released.has(r.tag_name)) ? (released.has(r.tag_name) && !live ? '<div class="msg good">Đã phát hành. QR và máy đã cài sẽ báo bản mới sau khoảng 1 đến 2 phút.</div>' : '') : `<a class="go" href="${issueUrl(r.tag_name)}" target="_blank" rel="noopener">Phát hành bản ${esc(v.code)}<small>Không cần token, GitHub mở sẵn, bạn chỉ bấm Submit new issue</small></a><button class="alt" data-id="${r.id}" data-tag="${esc(r.tag_name)}">Hoặc phát hành ngay bằng token</button><div class="msg" id="msg-${r.id}"></div>`}
       <a class="link" href="${esc(r.html_url)}" target="_blank" rel="noopener">Xem trên GitHub</a>
     </div>`;
   }
@@ -77,9 +77,9 @@ if (typeof document !== 'undefined') {
   function render({ live, pending }) {
     let html = '';
     if (pending.length === 0 && !live) {
-      html += '<div class="card"><b>Chưa có bản nào trên GitHub.</b><div class="meta">Đăng bản cài tay đầu tiên bằng Cmd+Shift+R, chọn [S]. Bản vừa đăng sẽ hiện ở đây để bạn bấm Phát hành.</div></div>';
+      html += '<div class="card"><b>Chưa có bản nào.</b><div class="meta">Build bằng Cmd+Shift+R, chọn [S]. Build xong bản sẽ hiện ở đây để bạn bấm Phát hành.</div></div>';
     } else if (pending.length === 0) {
-      html += '<div class="card"><b>Không có bản nào đang chờ.</b><div class="meta">Khách đang dùng bản mới nhất bên dưới. Muốn phát hành bản mới, đăng bằng Cmd+Shift+R, chọn [S].</div></div>';
+      html += '<div class="card"><b>Chưa có bản nào đang chờ.</b><div class="meta">Muốn ra bản mới thì build bằng Cmd+Shift+R, chọn [S].</div></div>';
     } else {
       html += pending.map((r) => card(r, 'wait')).join('');
     }
@@ -118,7 +118,7 @@ if (typeof document !== 'undefined') {
       released.add(tag);
       btn.remove();
       msg.className = 'msg good';
-      msg.textContent = 'Đã phát hành! QR và thông báo cập nhật đổi sau 1 đến 2 phút.';
+      msg.textContent = 'Đã phát hành. QR và máy đã cài sẽ báo bản mới sau khoảng 1 đến 2 phút.';
       setTimeout(() => load().then(render), 2500);
     } catch (e) {
       btn.disabled = false; msg.className = 'msg err'; msg.textContent = e.message;
