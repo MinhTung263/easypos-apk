@@ -41,6 +41,13 @@ if (typeof document !== 'undefined') {
     return parseReleases(await res.json());
   }
 
+  // Mở sẵn issue "Phát hành <tag>": workflow công khai bản đó (chỉ chủ repo kích hoạt được), không cần token.
+  function issueUrl(tag) {
+    const t = encodeURIComponent('Phát hành ' + tag);
+    const b = encodeURIComponent('Bấm Submit new issue để công khai bản này. Workflow sẽ tự xử lý rồi đóng issue.');
+    return `https://github.com/${REPO}/issues/new?title=${t}&body=${b}`;
+  }
+
   function card(r, kind) {
     const v = versionOf(r);
     const notes = notesOf(r);
@@ -50,7 +57,7 @@ if (typeof document !== 'undefined') {
       <div class="ver">${esc(v.name)} <small style="font-weight:600;color:var(--muted)">(build ${esc(v.code)})</small></div>
       <div class="meta">Đăng lúc ${date(r.created_at)}${sizeMb(r) ? ' · ' + sizeMb(r) : ''}</div>
       ${notes ? `<div class="notes"><b>Có gì mới:</b> ${esc(notes)}</div>` : ''}
-      ${(live || released.has(r.tag_name)) ? (released.has(r.tag_name) && !live ? '<div class="msg good">Đã phát hành, QR và thông báo cập nhật đổi sau 1 đến 2 phút.</div>' : '') : `<button data-id="${r.id}" data-tag="${esc(r.tag_name)}">Phát hành bản ${esc(v.code)}</button><div class="msg" id="msg-${r.id}"></div>`}
+      ${(live || released.has(r.tag_name)) ? (released.has(r.tag_name) && !live ? '<div class="msg good">Đã phát hành, QR và thông báo cập nhật đổi sau 1 đến 2 phút.</div>' : '') : `<a class="go" href="${issueUrl(r.tag_name)}" target="_blank" rel="noopener">Phát hành bản ${esc(v.code)}<small>Không cần token: GitHub mở sẵn, bạn chỉ bấm Submit new issue</small></a><button class="alt" data-id="${r.id}" data-tag="${esc(r.tag_name)}">Hoặc phát hành ngay bằng token</button><div class="msg" id="msg-${r.id}"></div>`}
       <a class="link" href="${esc(r.html_url)}" target="_blank" rel="noopener">Xem trên GitHub</a>
     </div>`;
   }
