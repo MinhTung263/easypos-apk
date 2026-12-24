@@ -2,42 +2,84 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Phát hành EasyPOS</title>
 <link rel="manifest" href="phat-hanh.webmanifest">
 <link rel="apple-touch-icon" href="logo.png">
-<meta name="theme-color" content="#0074BD">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="logo.png">
 <style>
-  :root{--brand:#0074bd;--ink:#14263a;--muted:#6b7c8d;--line:#dbe6f0;--ok:#1b8a4b;--warn:#b26a00}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;padding:24px 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink);background:linear-gradient(160deg,#eaf4fb 0%,#fff 55%)}
-  .wrap{max-width:460px;margin:0 auto}
-  header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-  header img{width:44px;height:44px;border-radius:11px}
-  h1{font-size:20px;margin:0} .sub{color:var(--muted);font-size:13px;margin:2px 0 0}
-  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 22px rgba(0,116,189,.08)}
-  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
-  .tag.wait{background:#fff3df;color:var(--warn)} .tag.live{background:#e4f6ec;color:var(--ok)}
-  .ver{font-size:26px;font-weight:800;margin:10px 0 2px} .meta{color:var(--muted);font-size:13px;line-height:1.5}
-  .notes{margin-top:10px;padding:10px 12px;background:#f4f8fc;border-radius:10px;font-size:13px;white-space:pre-line}
-  button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:16px;font-weight:700}
-  a.go{display:block;box-sizing:border-box;text-align:center;text-decoration:none;width:100%;margin-top:14px;padding:15px;border-radius:14px;background:var(--brand);color:#fff;font-size:16px;font-weight:700}
-  a.go small{display:block;font-weight:500;font-size:12px;opacity:.9;margin-top:3px}
-  button.alt{background:#fff;color:var(--brand);border:1.5px solid var(--brand);padding:11px;font-size:14px}
-  button:disabled{opacity:.55} .link{display:inline-block;margin-top:10px;font-size:13px;color:var(--brand)}
-  .msg{margin-top:10px;font-size:14px;min-height:20px} .err{color:#c0392b} .good{color:var(--ok)}
-  .foot{color:var(--muted);font-size:12px;line-height:1.6;margin-top:18px}
-  a{color:var(--brand)}
+  :root{
+    --bg:#f2f2f7;--card:#fff;--ink:#1d1d1f;--muted:#86868b;--line:rgba(60,60,67,.14);
+    --blue:#007aff;--blue-soft:rgba(0,122,255,.12);--green:#34c759;--green-soft:rgba(52,199,89,.14);
+    --orange:#ff9500;--orange-soft:rgba(255,149,0,.14);--fill:rgba(120,120,128,.12);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--muted:#98989d;--line:rgba(84,84,88,.5);
+      --blue:#0a84ff;--blue-soft:rgba(10,132,255,.2);--green:#30d158;--green-soft:rgba(48,209,88,.2);
+      --orange:#ff9f0a;--orange-soft:rgba(255,159,10,.2);--fill:rgba(120,120,128,.24)}
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:max(28px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+  .wrap{max-width:520px;margin:0 auto}
+  .top{display:flex;align-items:flex-end;justify-content:space-between;margin:8px 4px 22px}
+  .top .date{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  h1{margin:2px 0 0;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  .top img{width:40px;height:40px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+  h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:26px 4px 10px}
+
+  .card{background:var(--card);border-radius:20px;overflow:hidden;margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.05)}
+  .hero{display:flex;align-items:center;gap:14px;padding:18px}
+  .icon{flex:none;width:76px;height:76px;border-radius:17.5px;background:#fff;object-fit:cover;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.14)}
+  .hero .t{min-width:0;flex:1}
+  .name{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:0}
+  .vline{font-size:14px;color:var(--muted);margin:2px 0 8px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:99px}
+  .badge.wait{background:var(--orange-soft);color:var(--orange)}
+  .badge.live{background:var(--green-soft);color:var(--green)}
+
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:17px;font-weight:600;
+    text-align:center;text-decoration:none;cursor:pointer;background:var(--blue);color:#fff;transition:opacity .15s,transform .1s}
+  .btn:active{opacity:.8;transform:scale(.985)}
+  .btn:disabled{opacity:.5}
+  .btn.ghost{background:transparent;color:var(--blue);font-size:15px;font-weight:500;padding:12px}
+  .actions{padding:0 18px 16px}
+  .msg{padding:0 18px 16px;font-size:14px;color:var(--muted)} .msg:empty{display:none}
+  .msg.good{color:var(--green);font-weight:600} .msg.err{color:#ff3b30}
+
+  .stats{display:flex;border-top:.5px solid var(--line);border-bottom:.5px solid var(--line)}
+  .stat{flex:1;text-align:center;padding:12px 4px}
+  .stat+.stat{border-left:.5px solid var(--line)}
+  .stat b{display:block;font-size:17px;font-weight:700} .stat span{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+  .news{padding:16px 18px}
+  .news .h{font-size:15px;font-weight:700;margin:0 0 6px}
+  .news p{margin:0;font-size:15px;line-height:1.5;white-space:pre-line}
+  .more{display:block;padding:14px 18px;border-top:.5px solid var(--line);font-size:15px;color:var(--blue);text-decoration:none}
+
+  .empty{padding:40px 24px;text-align:center}
+  .empty .ring{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:26px}
+  .empty b{display:block;font-size:17px;margin-bottom:4px} .empty span{font-size:14px;color:var(--muted)}
+  .skel{padding:18px} .bar{height:14px;border-radius:7px;background:var(--fill);margin-top:12px;animation:pulse 1.2s ease-in-out infinite}
+  .skel .row{display:flex;gap:14px;align-items:center} .skel .sq{width:76px;height:76px;border-radius:17.5px;background:var(--fill);animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.45}}
+  .card.fresh{animation:rise .35s ease both} @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><img src="logo.png" alt=""><div><h1>Phát hành bản cài tay</h1><p class="sub">Bấm để đưa bản đã build tới khách, máy đã cài sẽ báo "Có bản mới"</p></div></header>
-  <div id="app"><div class="card">Đang tải danh sách bản…</div></div>
+  <div class="top">
+    <div><div class="date" id="today"></div><h1>Phát hành</h1></div>
+    <img src="logo.png" alt="">
+  </div>
+  <div id="app"><div class="card skel"><div class="row"><div class="sq"></div><div style="flex:1"><div class="bar" style="width:60%;margin:0"></div><div class="bar" style="width:40%"></div></div></div><div class="bar" style="height:46px;border-radius:14px;margin-top:18px"></div></div></div>
 </div>
 <script src="phat-hanh.js"></script>
 </body>

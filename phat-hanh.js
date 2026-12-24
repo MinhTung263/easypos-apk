@@ -64,26 +64,39 @@ if (typeof document !== 'undefined') {
     const v = versionOf(r);
     const notes = notesOf(r);
     const live = kind === 'live';
-    return `<div class="card">
-      <span class="tag ${live ? 'live' : 'wait'}">${live ? 'ĐANG PHÁT HÀNH (khách đang thấy)' : 'ĐANG CHỜ PHÁT HÀNH'}</span>
-      <div class="ver">${esc(v.name)} <small style="font-weight:600;color:var(--muted)">(build ${esc(v.code)})</small></div>
-      <div class="meta">Đăng lúc ${date(r.created_at)}${sizeMb(r) ? ' · ' + sizeMb(r) : ''}</div>
-      ${notes ? `<div class="notes"><b>Có gì mới:</b> ${esc(notes)}</div>` : ''}
-      ${(live || released.has(r.tag_name)) ? (released.has(r.tag_name) && !live ? '<div class="msg good">Đã phát hành. QR và máy đã cài sẽ báo bản mới sau khoảng 1 đến 2 phút.</div>' : '') : `<a class="go" href="${issueUrl(r.tag_name)}" target="_blank" rel="noopener">Phát hành bản ${esc(v.code)}</a><button class="alt" data-id="${r.id}" data-tag="${esc(r.tag_name)}">Hoặc phát hành ngay bằng token</button><div class="msg" id="msg-${r.id}"></div>`}
-      <a class="link" href="${esc(r.html_url)}" target="_blank" rel="noopener">Xem trên GitHub</a>
+    const done = released.has(r.tag_name) && !live;
+    const size = sizeMb(r);
+    let action = '';
+    if (done) {
+      action = '<div class="msg good">Đã phát hành. QR và máy đã cài sẽ báo bản mới sau khoảng 1 đến 2 phút.</div>';
+    } else if (!live) {
+      action = `<div class="actions"><a class="btn" href="${issueUrl(r.tag_name)}" target="_blank" rel="noopener">Phát hành</a>
+        <button class="btn ghost" data-id="${r.id}" data-tag="${esc(r.tag_name)}">Phát hành ngay bằng token</button></div><div class="msg" id="msg-${r.id}"></div>`;
+    }
+    return `<div class="card fresh">
+      <div class="hero"><img class="icon" src="logo.png" alt="">
+        <div class="t"><p class="name">EasyPOS</p><p class="vline">Phiên bản ${esc(v.name)}</p>
+          <span class="badge ${live ? 'live' : 'wait'}">${live ? 'ĐANG PHÁT HÀNH' : 'ĐANG CHỜ'}</span></div></div>
+      <div class="stats">
+        <div class="stat"><b>${esc(v.code || '–')}</b><span>Build</span></div>
+        <div class="stat"><b>${size ? size.replace(' MB', '') : '–'}</b><span>MB</span></div>
+        <div class="stat"><b>${new Date(r.created_at).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })}</b><span>Đăng</span></div>
+      </div>
+      ${notes ? `<div class="news"><p class="h">Có gì mới</p><p>${esc(notes)}</p></div>` : ''}
+      ${action}
+      <a class="more" href="${esc(r.html_url)}" target="_blank" rel="noopener">Xem trên GitHub</a>
     </div>`;
+  }
+
+  function empty(icon, title) {
+    return `<div class="card fresh empty"><div class="ring">${icon}</div><b>${title}</b></div>`;
   }
 
   function render({ live, pending }) {
     let html = '';
-    if (pending.length === 0 && !live) {
-      html += '<div class="card"><b>Chưa có bản nào.</b></div>';
-    } else if (pending.length === 0) {
-      html += '<div class="card"><b>Chưa có bản nào đang chờ.</b></div>';
-    } else {
-      html += pending.map((r) => card(r, 'wait')).join('');
-    }
-    if (live) html += card(live, 'live');
+    if (pending.length) html += pending.map((r) => card(r, 'wait')).join('');
+    else html += empty('📦', live ? 'Chưa có bản nào đang chờ' : 'Chưa có bản nào');
+    if (live) html += '<h2>Đang phát hành</h2>' + card(live, 'live');
     $('app').innerHTML = html;
     document.querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', () => publish(b)));
   }
@@ -116,7 +129,7 @@ if (typeof document !== 'undefined') {
       }
       if (!res.ok) throw new Error(`Lỗi ${res.status}`);
       released.add(tag);
-      btn.remove();
+      btn.parentElement.remove();
       msg.className = 'msg good';
       msg.textContent = 'Đã phát hành. QR và máy đã cài sẽ báo bản mới sau khoảng 1 đến 2 phút.';
       setTimeout(() => load().then(render), 2500);
@@ -125,8 +138,6 @@ if (typeof document !== 'undefined') {
     }
   }
 
-  $('forget').addEventListener('click', (e) => {
-    e.preventDefault(); localStorage.removeItem(TOKEN_KEY); alert('Đã xóa token khỏi trình duyệt này.');
-  });
-  load().then(render).catch((e) => { $('app').innerHTML = `<div class="card err">${esc(e.message)}</div>`; });
+  $('today').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
+  load().then(render).catch((e) => { $('app').innerHTML = `<div class="card empty"><div class="ring">⚠️</div><b>Chưa tải được</b><span>${esc(e.message)}</span></div>`; });
 }
