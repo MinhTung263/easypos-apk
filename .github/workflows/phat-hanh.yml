@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Bản cần công khai (để trống = bản chờ mới nhất)"
+        description: "Bản cần công khai (đã điền sẵn bản đang chờ; để trống = bản chờ mới nhất)"
         required: false
         default: ""
       xem_truoc:
@@ -64,10 +64,15 @@ jobs:
             || { echo "### Bản $TAG thiếu latest.json, không công khai" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
           echo "$REL" | jq -e '.assets | map(.name) | any(test("\\.apk$"))' >/dev/null \
             || { echo "### Bản $TAG thiếu file APK, không công khai" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          if [ "$(echo "$REL" | jq -r '.prerelease')" = "false" ]; then
+            echo "### \`$TAG\` đã được công khai từ trước, không cần làm gì" >> "$GITHUB_STEP_SUMMARY"
+            echo "tag=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Công khai
-        if: ${{ !inputs.xem_truoc }}
+        if: ${{ !inputs.xem_truoc && steps.chon.outputs.tag != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -75,6 +80,7 @@ jobs:
         run: gh release edit "$TAG" --prerelease=false --draft=false --latest
 
       - name: Tóm tắt
+        if: ${{ steps.chon.outputs.tag != '' }}
         env:
           TAG: ${{ steps.chon.outputs.tag }}
           XEM_TRUOC: ${{ inputs.xem_truoc }}
