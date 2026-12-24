@@ -7,6 +7,8 @@
 [![Bản mới nhất](https://img.shields.io/github/v/release/MinhTung263/easypos-apk?label=b%E1%BA%A3n%20m%E1%BB%9Bi%20nh%E1%BA%A5t&color=0074BD&style=for-the-badge)](https://github.com/MinhTung263/easypos-apk/releases/latest)
 [![Android](https://img.shields.io/badge/Android-%C4%91%E1%BB%9Di%20th%E1%BA%A5p%20%7C%207.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#yêu-cầu-thiết-bị)
 
+[![Phát hành bản mới](https://img.shields.io/badge/PH%C3%81T%20H%C3%80NH%20B%E1%BA%A2N%20M%E1%BB%9AI-bấm%20vào%20đây-E8590C?style=for-the-badge)](https://minhtung263.github.io/easypos-apk/phat-hanh.html)
+
 <br>
 
 ### Quét mã để tải
