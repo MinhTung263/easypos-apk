@@ -53,6 +53,10 @@
 
   // Tên file có số bản (vd EasyPOS-v5.12.3-400568.apk) không trùng giữa các lần tải. Lấy từ Release mới nhất;
   // lỗi mạng / hết lượt gọi API thì dùng link tên cố định (vẫn tải được).
+  var latestName = '';
+  var KEY = 'easypos_downloaded';
+  function markDownloaded() { try { if (latestName) localStorage.setItem(KEY, latestName); } catch (e) {} }
+  function alreadyDownloaded() { try { return !!latestName && localStorage.getItem(KEY) === latestName; } catch (e) { return false; } }
   var state = 'unknown'; // unknown (lỗi mạng / hết lượt API) | none (chưa có bản) | ok
   function load() { return fetch('https://api.github.com/repos/MinhTung263/easypos-apk/releases/latest')
     .then(function (r) {
@@ -71,6 +75,7 @@
       if (!rel || !rel.assets) return;
       if (state === 'none') { location.reload(); return; } // vừa có bản đầu tiên
       state = 'ok';
+      latestName = String(rel.tag_name || rel.name);
       var v = document.getElementById('ver');
       if (v) v.textContent = 'Phiên bản mới nhất: ' + String(rel.name || rel.tag_name).replace(/^EasyPOS\s*/, '');
       rel.assets.forEach(function (a) {
@@ -81,6 +86,7 @@
     })
     .catch(function () {}); }
   var resolved = load();
+  MODERN.addEventListener('click', markDownloaded); T1G.addEventListener('click', markDownloaded);
   // Tự cập nhật số bản khi trang đang mở (sau khi bạn bấm Phát hành). 90 giây/lần, chỉ khi đang xem
   // (giới hạn API ẩn danh 60 lượt/giờ).
   setInterval(function () { if (!document.hidden) load(); }, 90000);
@@ -93,7 +99,7 @@
 
   function go(el) {
     var timeout = new Promise(function (ok) { setTimeout(ok, 2500); });
-    Promise.race([resolved, timeout]).then(function () { location.href = el.href; });
+    Promise.race([resolved, timeout]).then(function () { markDownloaded(); location.href = el.href; });
   }
 
   function finish(version) {
@@ -111,7 +117,12 @@
     }
     var low = version > 0 && version < 7;
     var pick = low ? T1G : MODERN, other = low ? MODERN : T1G;
-    if (version > 0) {
+    if (version > 0 && alreadyDownloaded()) {
+      // Quét lại khi máy đã tải đúng bản này: không tự tải nữa (tránh file trùng "(1)" trong Tải xuống).
+      S.innerHTML = 'Máy này <b>đã tải bản mới nhất</b> rồi. Mở file trong mục <b>Tải xuống</b> để cài. Chỉ bấm nút bên dưới nếu cần tải lại.';
+      pick.classList.add('primary');
+      other.classList.add('hide');
+    } else if (version > 0) {
       S.innerHTML = 'Máy của bạn dùng <b>Android ' + version + '</b>. Đang tải bản phù hợp…';
       pick.classList.add('primary');
       other.classList.add('hide');
