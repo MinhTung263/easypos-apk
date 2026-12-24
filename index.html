@@ -34,6 +34,7 @@
   <img class="logo" src="logo.png" alt="EasyPOS">
   <h1>EasyPOS</h1>
   <p class="sub">Phần mềm bán hàng cho Android</p>
+  <p class="sub" id="ver"></p>
   <p class="status" id="status"><span class="spin"></span>Đang chọn bản phù hợp với máy của bạn…</p>
 
   <a class="btn" id="modern" href="https://github.com/MinhTung263/easypos-apk/releases/latest/download/easypos-modern.apk">
@@ -56,6 +57,8 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
       if (!rel || !rel.assets) return;
+      var v = document.getElementById('ver');
+      if (v) v.textContent = 'Phiên bản mới nhất: ' + String(rel.name || rel.tag_name).replace(/^EasyPOS\s*/, '');
       rel.assets.forEach(function (a) {
         var n = a.name.toLowerCase();
         if (!/^easypos-.*\.apk$/.test(n) || n === 'easypos-modern.apk' || n === 't1g.apk' || n === 'easypos-t1g.apk') return;
