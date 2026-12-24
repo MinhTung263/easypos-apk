@@ -22,9 +22,20 @@
   var last = null;
   function load() {
     fetch('https://api.github.com/repos/MinhTung263/easypos-apk/releases/latest', {cache: 'no-cache'})
-      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) {
+        if (r.status === 404) return 'none';
+        return r.ok ? r.json() : null;
+      })
       .then(function (rel) {
+        if (rel === 'none') {
+          document.getElementById('v').textContent = 'Hiện chưa có bản phát hành';
+          document.getElementById('v').style.background = '#6e7781';
+          document.getElementById('s').textContent = 'Mã QR chưa tải được. Trang tự cập nhật khi có bản đầu tiên.';
+          last = null;
+          return;
+        }
         if (!rel) return;
+        document.getElementById('v').style.background = '';
         var name = String(rel.name || rel.tag_name).replace(/^EasyPOS\s*/, '');
         document.getElementById('v').textContent = 'Mã QR đang tải bản ' + name;
         document.getElementById('s').textContent = last && last !== name ? 'Vừa có bản mới!' : 'Trang tự cập nhật khi có bản mới, không cần tải lại.';

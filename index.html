@@ -53,10 +53,24 @@
 
   // Tên file có số bản (vd EasyPOS-v5.12.3-400568.apk) không trùng giữa các lần tải. Lấy từ Release mới nhất;
   // lỗi mạng / hết lượt gọi API thì dùng link tên cố định (vẫn tải được).
+  var state = 'unknown'; // unknown (lỗi mạng / hết lượt API) | none (chưa có bản) | ok
   function load() { return fetch('https://api.github.com/repos/MinhTung263/easypos-apk/releases/latest')
-    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (r) {
+      if (r.status === 404) return 'none';
+      return r.ok ? r.json() : null;
+    })
     .then(function (rel) {
+      if (rel === 'none') {
+        if (state === 'ok') { location.reload(); return; }
+        state = 'none';
+        var v0 = document.getElementById('ver');
+        if (v0) v0.textContent = 'Hiện chưa có bản phát hành';
+        showNone();
+        return;
+      }
       if (!rel || !rel.assets) return;
+      if (state === 'none') { location.reload(); return; } // vừa có bản đầu tiên
+      state = 'ok';
       var v = document.getElementById('ver');
       if (v) v.textContent = 'Phiên bản mới nhất: ' + String(rel.name || rel.tag_name).replace(/^EasyPOS\s*/, '');
       rel.assets.forEach(function (a) {
@@ -72,12 +86,25 @@
   setInterval(function () { if (!document.hidden) load(); }, 90000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
 
+  function showNone() {
+    MODERN.classList.add('hide'); T1G.classList.add('hide');
+    S.textContent = 'Chưa có bản cài đặt. Vui lòng quay lại sau, trang sẽ tự cập nhật khi có bản đầu tiên.';
+  }
+
   function go(el) {
     var timeout = new Promise(function (ok) { setTimeout(ok, 2500); });
     Promise.race([resolved, timeout]).then(function () { location.href = el.href; });
   }
 
   function finish(version) {
+    var wait = new Promise(function (ok) { setTimeout(ok, 2500); });
+    Promise.race([resolved, wait]).then(function () {
+      if (state === 'none') { showNone(); return; }
+      decide(version);
+    });
+  }
+
+  function decide(version) {
     if (!isAndroid) {
       S.textContent = 'Hãy mở trang này (hoặc quét mã QR) trên máy Android cần cài.';
       return;

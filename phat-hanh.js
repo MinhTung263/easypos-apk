@@ -76,8 +76,10 @@ if (typeof document !== 'undefined') {
 
   function render({ live, pending }) {
     let html = '';
-    if (pending.length === 0) {
-      html += '<div class="card"><b>Không có bản nào đang chờ.</b><div class="meta">Đăng bản mới bằng Cmd+Shift+R (release.sh) hoặc scripts/sideload_release.sh.</div></div>';
+    if (pending.length === 0 && !live) {
+      html += '<div class="card"><b>Chưa có bản nào trên GitHub.</b><div class="meta">Đăng bản cài tay đầu tiên bằng Cmd+Shift+R, chọn [S]. Bản vừa đăng sẽ hiện ở đây để bạn bấm Phát hành.</div></div>';
+    } else if (pending.length === 0) {
+      html += '<div class="card"><b>Không có bản nào đang chờ.</b><div class="meta">Khách đang dùng bản mới nhất bên dưới. Muốn phát hành bản mới, đăng bằng Cmd+Shift+R, chọn [S].</div></div>';
     } else {
       html += pending.map((r) => card(r, 'wait')).join('');
     }
