@@ -17,9 +17,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "▶ PHÁT HÀNH 5.12.3 (build 200338) · - Sửa các lỗi khác - Tối ưu hiệu năng app"
+        description: "▶ PHÁT HÀNH 5.12.4 (build 200338) · - Sửa các lỗi khác - Tối ưu hiệu năng app"
         required: false
-        default: "v5.12.3-200338"
+        default: "v5.12.4-200338"
       xem_truoc:
         description: "Chỉ xem trước, KHÔNG công khai"
         type: boolean
