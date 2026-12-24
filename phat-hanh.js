@@ -1,0 +1,106 @@
+// Trang quản lý phát hành: liệt kê bản chờ, bấm Phát hành là công khai (PATCH Release).
+const REPO = 'MinhTung263/easypos-apk';
+const API = `https://api.github.com/repos/${REPO}`;
+const TOKEN_KEY = 'easypos_release_token';
+
+function parseReleases(list) {
+  const rels = list.filter((r) => !r.draft);
+  const live = rels.find((r) => !r.prerelease) || null;
+  const pending = rels.filter((r) => r.prerelease).sort((a, b) => b.tag_name.localeCompare(a.tag_name));
+  return { live, pending };
+}
+
+function versionOf(r) {
+  const m = /^v(.+)-(\d+)$/.exec(r.tag_name);
+  return m ? { name: m[1], code: m[2] } : { name: r.tag_name, code: '' };
+}
+
+function notesOf(r) {
+  const m = /Thay đổi:\s*(.+)/.exec(r.body || '');
+  return m ? m[1].trim() : '';
+}
+
+function sizeMb(r) {
+  const apk = (r.assets || []).find((a) => /\.apk$/i.test(a.name));
+  return apk ? `${(apk.size / 1048576).toFixed(0)} MB` : '';
+}
+
+if (typeof module !== 'undefined') module.exports = { parseReleases, versionOf, notesOf, sizeMb };
+
+if (typeof document !== 'undefined') {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const date = (s) => new Date(s).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+
+  async function load() {
+    const res = await fetch(`${API}/releases?per_page=30`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) throw new Error(`Không tải được danh sách (${res.status})`);
+    return parseReleases(await res.json());
+  }
+
+  function card(r, kind) {
+    const v = versionOf(r);
+    const notes = notesOf(r);
+    const live = kind === 'live';
+    return `<div class="card">
+      <span class="tag ${live ? 'live' : 'wait'}">${live ? 'ĐANG PHÁT HÀNH (khách đang thấy)' : 'ĐANG CHỜ PHÁT HÀNH'}</span>
+      <div class="ver">${esc(v.name)} <small style="font-weight:600;color:var(--muted)">(build ${esc(v.code)})</small></div>
+      <div class="meta">Đăng lúc ${date(r.created_at)}${sizeMb(r) ? ' · ' + sizeMb(r) : ''}</div>
+      ${notes ? `<div class="notes"><b>Có gì mới:</b> ${esc(notes)}</div>` : ''}
+      ${live ? '' : `<button data-id="${r.id}" data-tag="${esc(r.tag_name)}">Phát hành bản ${esc(v.code)}</button><div class="msg" id="msg-${r.id}"></div>`}
+      <a class="link" href="${esc(r.html_url)}" target="_blank" rel="noopener">Xem trên GitHub</a>
+    </div>`;
+  }
+
+  function render({ live, pending }) {
+    let html = '';
+    if (pending.length === 0) {
+      html += '<div class="card"><b>Không có bản nào đang chờ.</b><div class="meta">Đăng bản mới bằng Cmd+Shift+R (release.sh) hoặc scripts/sideload_release.sh.</div></div>';
+    } else {
+      html += pending.map((r) => card(r, 'wait')).join('');
+    }
+    if (live) html += card(live, 'live');
+    $('app').innerHTML = html;
+    document.querySelectorAll('button[data-id]').forEach((b) => b.addEventListener('click', () => publish(b)));
+  }
+
+  function getToken() {
+    let t = localStorage.getItem(TOKEN_KEY);
+    if (!t) {
+      t = (prompt('Dán token GitHub (chỉ repo easypos-apk, quyền Contents: Read and write):') || '').trim();
+      if (t) localStorage.setItem(TOKEN_KEY, t);
+    }
+    return t;
+  }
+
+  async function publish(btn) {
+    const tag = btn.dataset.tag;
+    const msg = $('msg-' + btn.dataset.id);
+    if (!confirm(`Phát hành ${tag} cho toàn bộ khách?`)) return;
+    const token = getToken();
+    if (!token) return;
+    btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Đang phát hành…';
+    try {
+      const res = await fetch(`${API}/releases/${btn.dataset.id}`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+        body: JSON.stringify({ draft: false, prerelease: false, make_latest: 'true' }),
+      });
+      if (res.status === 401 || res.status === 403 || res.status === 404) {
+        localStorage.removeItem(TOKEN_KEY);
+        throw new Error('Token sai hoặc thiếu quyền. Bấm lại để nhập token mới.');
+      }
+      if (!res.ok) throw new Error(`Lỗi ${res.status}`);
+      msg.className = 'msg good';
+      msg.textContent = 'Đã phát hành! QR và thông báo cập nhật đổi sau 1 đến 2 phút.';
+      setTimeout(() => load().then(render), 2500);
+    } catch (e) {
+      btn.disabled = false; msg.className = 'msg err'; msg.textContent = e.message;
+    }
+  }
+
+  $('forget').addEventListener('click', (e) => {
+    e.preventDefault(); localStorage.removeItem(TOKEN_KEY); alert('Đã xóa token khỏi trình duyệt này.');
+  });
+  load().then(render).catch((e) => { $('app').innerHTML = `<div class="card err">${esc(e.message)}</div>`; });
+}
