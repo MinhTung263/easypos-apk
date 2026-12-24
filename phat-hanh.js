@@ -19,8 +19,10 @@ function versionOf(r) {
 }
 
 function notesOf(r) {
-  const m = /Thay đổi:\s*(.+)/.exec(r.body || '');
-  return m ? m[1].trim() : '';
+  const m = /Thay đổi:\s*([\s\S]*?)(?:\n## |$)/.exec(r.body || '');
+  if (!m) return '';
+  // Mỗi gạch đầu dòng "- " một dòng, kể cả khi ghi chú bị dính liền trên một dòng.
+  return m[1].trim().replace(/\s+-\s+/g, '\n- ').replace(/^-?\s*/, '- ');
 }
 
 function sizeMb(r) {
