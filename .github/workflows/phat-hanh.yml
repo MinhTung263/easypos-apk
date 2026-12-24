@@ -41,7 +41,6 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - name: Chọn bản
         id: chon
         env:
@@ -79,15 +78,6 @@ jobs:
           TAG: ${{ steps.chon.outputs.tag }}
         run: gh release edit "$TAG" --prerelease=false --draft=false --latest
 
-      - name: Báo cho máy đã cài (FCM)
-        if: ${{ steps.chon.outputs.tag != '' && !inputs.xem_truoc }}
-        continue-on-error: true
-        env:
-          FCM_JSON_KEY: ${{ secrets.FCM_JSON_KEY }}
-          TAG: ${{ steps.chon.outputs.tag }}
-        run: |
-          pip install --quiet google-auth requests
-          python scripts/send_fcm.py "$TAG"
 
       - name: Tóm tắt
         if: ${{ steps.chon.outputs.tag != '' }}
@@ -115,7 +105,6 @@ jobs:
     if: github.event_name == 'issues' && github.event.sender.login == github.repository_owner && startsWith(github.event.issue.title, 'Phát hành v')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - name: Công khai bản trong tiêu đề issue
         env:
           GH_TOKEN: ${{ github.token }}
@@ -139,12 +128,3 @@ jobs:
           fi
           gh issue close "$ISSUE" --reason completed
 
-      - name: Báo cho máy đã cài (FCM)
-        continue-on-error: true
-        env:
-          FCM_JSON_KEY: ${{ secrets.FCM_JSON_KEY }}
-          TITLE: ${{ github.event.issue.title }}
-        run: |
-          TAG="$(echo "${TITLE#Phát hành }" | tr -d '[:space:]')"
-          pip install --quiet google-auth requests
-          python scripts/send_fcm.py "$TAG"
