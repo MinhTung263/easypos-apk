@@ -36,7 +36,19 @@ if (typeof document !== 'undefined') {
   const date = (s) => new Date(s).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
 
   async function load() {
-    const res = await fetch(`${API}/releases?per_page=30`, { headers: { Accept: 'application/vnd.github+json' } });
+    // Có token thì gọi bằng token (5000 lượt/giờ); không có thì ẩn danh (chỉ 60 lượt/giờ cho mỗi mạng, dễ hết).
+    const headers = { Accept: 'application/vnd.github+json' };
+    const t = localStorage.getItem(TOKEN_KEY);
+    if (t) headers.Authorization = `Bearer ${t}`;
+    let res = await fetch(`${API}/releases?per_page=30`, { headers });
+    if (res.status === 401 && t) { // token cũ hết hạn: thử lại ẩn danh
+      res = await fetch(`${API}/releases?per_page=30`, { headers: { Accept: headers.Accept } });
+    }
+    if (res.status === 403 || res.status === 429) {
+      const reset = Number(res.headers.get('x-ratelimit-reset')) * 1000;
+      const at = reset ? new Date(reset).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : 'ít phút nữa';
+      throw new Error(`GitHub tạm giới hạn lượt xem danh sách (mạng này dùng quá 60 lượt/giờ). Thử lại lúc ${at}, hoặc xem trên điện thoại.`);
+    }
     if (!res.ok) throw new Error(`Không tải được danh sách (${res.status})`);
     return parseReleases(await res.json());
   }
