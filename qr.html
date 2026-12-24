@@ -21,10 +21,15 @@
 (function () {
   var last = null;
   function load() {
-    fetch('https://api.github.com/repos/MinhTung263/easypos-apk/releases/latest', {cache: 'no-cache'})
+    fetch('https://api.github.com/repos/MinhTung263/easypos-apk/releases?per_page=10', {cache: 'no-cache'})
       .then(function (r) {
-        if (r.status === 404) return 'none';
-        return r.ok ? r.json() : null;
+        if (!r.ok) return null;
+        // Dùng danh sách release (cập nhật ngay) thay cho /releases/latest (GitHub giữ cache 1-2 phút).
+        return r.json().then(function (list) {
+          var pub = list.filter(function (x) { return !x.draft && !x.prerelease; })
+            .sort(function (a, b) { return new Date(b.published_at) - new Date(a.published_at); });
+          return pub.length ? pub[0] : 'none';
+        });
       })
       .then(function (rel) {
         if (rel === 'none') {
@@ -43,7 +48,7 @@
       }).catch(function () {});
   }
   load();
-  setInterval(function () { if (!document.hidden) load(); }, 20000);
+  setInterval(function () { if (!document.hidden) load(); }, 10000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
 })();
 </script>
