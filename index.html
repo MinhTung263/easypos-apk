@@ -53,7 +53,7 @@
 
   // Tên file có số bản (vd EasyPOS-v5.12.3-400568.apk) không trùng giữa các lần tải. Lấy từ Release mới nhất;
   // lỗi mạng / hết lượt gọi API thì dùng link tên cố định (vẫn tải được).
-  var resolved = fetch('https://api.github.com/repos/MinhTung263/easypos-apk/releases/latest')
+  function load() { return fetch('https://api.github.com/repos/MinhTung263/easypos-apk/releases/latest')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
       if (!rel || !rel.assets) return;
@@ -65,7 +65,12 @@
         (/legacy|t1g/.test(n) ? T1G : MODERN).href = a.browser_download_url;
       });
     })
-    .catch(function () {});
+    .catch(function () {}); }
+  var resolved = load();
+  // Tự cập nhật số bản khi trang đang mở (sau khi bạn bấm Phát hành). 90 giây/lần, chỉ khi đang xem
+  // (giới hạn API ẩn danh 60 lượt/giờ).
+  setInterval(function () { if (!document.hidden) load(); }, 90000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
 
   function go(el) {
     var timeout = new Promise(function (ok) { setTimeout(ok, 2500); });
