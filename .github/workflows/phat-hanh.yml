@@ -21,7 +21,7 @@ on:
       tag:
         description: "Bản cần công khai (đã điền sẵn bản đang chờ; để trống = bản chờ mới nhất)"
         required: false
-        default: ""
+        default: "v5.12.3-TEST"
       xem_truoc:
         description: "Chỉ xem trước, KHÔNG công khai"
         type: boolean
