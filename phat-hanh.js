@@ -69,7 +69,7 @@ if (typeof document !== 'undefined') {
       <div class="ver">${esc(v.name)} <small style="font-weight:600;color:var(--muted)">(build ${esc(v.code)})</small></div>
       <div class="meta">Đăng lúc ${date(r.created_at)}${sizeMb(r) ? ' · ' + sizeMb(r) : ''}</div>
       ${notes ? `<div class="notes"><b>Có gì mới:</b> ${esc(notes)}</div>` : ''}
-      ${(live || released.has(r.tag_name)) ? (released.has(r.tag_name) && !live ? '<div class="msg good">Đã phát hành. QR và máy đã cài sẽ báo bản mới sau khoảng 1 đến 2 phút.</div>' : '') : `<a class="go" href="${issueUrl(r.tag_name)}" target="_blank" rel="noopener">Phát hành bản ${esc(v.code)}<small>Không cần token, GitHub mở sẵn, bạn chỉ bấm Submit new issue</small></a><button class="alt" data-id="${r.id}" data-tag="${esc(r.tag_name)}">Hoặc phát hành ngay bằng token</button><div class="msg" id="msg-${r.id}"></div>`}
+      ${(live || released.has(r.tag_name)) ? (released.has(r.tag_name) && !live ? '<div class="msg good">Đã phát hành. QR và máy đã cài sẽ báo bản mới sau khoảng 1 đến 2 phút.</div>' : '') : `<a class="go" href="${issueUrl(r.tag_name)}" target="_blank" rel="noopener">Phát hành bản ${esc(v.code)}</a><button class="alt" data-id="${r.id}" data-tag="${esc(r.tag_name)}">Hoặc phát hành ngay bằng token</button><div class="msg" id="msg-${r.id}"></div>`}
       <a class="link" href="${esc(r.html_url)}" target="_blank" rel="noopener">Xem trên GitHub</a>
     </div>`;
   }
@@ -77,9 +77,9 @@ if (typeof document !== 'undefined') {
   function render({ live, pending }) {
     let html = '';
     if (pending.length === 0 && !live) {
-      html += '<div class="card"><b>Chưa có bản nào.</b><div class="meta">Build bằng Cmd+Shift+R, chọn [S]. Build xong bản sẽ hiện ở đây để bạn bấm Phát hành.</div></div>';
+      html += '<div class="card"><b>Chưa có bản nào.</b></div>';
     } else if (pending.length === 0) {
-      html += '<div class="card"><b>Chưa có bản nào đang chờ.</b><div class="meta">Muốn ra bản mới thì build bằng Cmd+Shift+R, chọn [S].</div></div>';
+      html += '<div class="card"><b>Chưa có bản nào đang chờ.</b></div>';
     } else {
       html += pending.map((r) => card(r, 'wait')).join('');
     }

@@ -42,8 +42,6 @@
   <a class="btn" id="t1g" href="https://github.com/MinhTung263/easypos-apk/releases/latest/download/easypos-t1g.apk">
     Tải cho máy Android đời thấp<small>Dành cho máy đời cũ (dưới Android 7)</small></a>
 
-  <p class="note">Tải xong, mở file vừa tải và bật <b>Cho phép cài từ nguồn này</b> nếu máy hỏi.<br>
-  Cài một lần, về sau app tự báo khi có bản mới.</p>
 </main>
 <script>
 (function () {
@@ -98,7 +96,7 @@
 
   function showNone() {
     MODERN.classList.add('hide'); T1G.classList.add('hide');
-    S.textContent = 'Chưa có bản nào để tải. Bạn quay lại sau nhé, có bản đầu tiên là trang tự đổi.';
+    S.textContent = 'Chưa có bản nào để tải.';
   }
 
   function go(el) {
@@ -123,7 +121,7 @@
     var pick = low ? T1G : MODERN, other = low ? MODERN : T1G;
     if (version > 0 && alreadyDownloaded()) {
       // Quét lại khi máy đã tải đúng bản này: không tự tải nữa (tránh file trùng "(1)" trong Tải xuống).
-      S.innerHTML = 'Máy này <b>tải bản mới nhất</b> rồi. Vào mục <b>Tải xuống</b>, mở file để cài. Cần tải lại thì bấm nút bên dưới.';
+      S.innerHTML = 'Máy này tải bản mới nhất rồi.';
       pick.classList.add('primary');
       other.classList.add('hide');
     } else if (version > 0) {

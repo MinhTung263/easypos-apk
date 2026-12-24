@@ -16,7 +16,7 @@
 <h1>Quét mã để tải EasyPOS</h1>
 <a href="./"><img src="qr-easypos.gif" alt="Mã QR tải EasyPOS"></a>
 <div class="v" id="v">Đang kiểm tra phiên bản…</div>
-<div class="s" id="s">Có bản mới thì trang tự đổi, bạn không cần tải lại.</div>
+<div class="s" id="s"></div>
 <script>
 (function () {
   var last = null;
@@ -35,7 +35,7 @@
         if (rel === 'none') {
           document.getElementById('v').textContent = 'Chưa có bản nào';
           document.getElementById('v').style.background = '#6e7781';
-          document.getElementById('s').textContent = 'QR chưa tải được gì. Có bản đầu tiên là trang tự đổi.';
+          document.getElementById('s').textContent = '';
           last = null;
           return;
         }
@@ -43,7 +43,7 @@
         document.getElementById('v').style.background = '';
         var name = String(rel.name || rel.tag_name).replace(/^EasyPOS\s*/, '');
         document.getElementById('v').textContent = 'QR này đang tải bản ' + name;
-        document.getElementById('s').textContent = last && last !== name ? 'Vừa có bản mới!' : 'Trang tự cập nhật khi có bản mới, không cần tải lại.';
+        document.getElementById('s').textContent = last && last !== name ? 'Vừa có bản mới!' : '';
         last = name;
       }).catch(function () {});
   }
