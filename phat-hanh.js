@@ -11,7 +11,8 @@ const TOKEN_KEY = 'easypos_release_token';
 function parseReleases(list) {
   const rels = list.filter((r) => !r.draft);
   const live = rels.find((r) => !r.prerelease) || null;
-  const pending = rels.filter((r) => r.prerelease).sort((a, b) => b.tag_name.localeCompare(a.tag_name));
+  // Như App Store: chỉ có MỘT bản đang chờ (bản đăng mới nhất); bản chờ cũ hơn đã bị thay thế.
+  const pending = rels.filter((r) => r.prerelease).sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 1);
   return { live, pending };
 }
 

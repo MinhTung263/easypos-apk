@@ -78,6 +78,17 @@ jobs:
           TAG: ${{ steps.chon.outputs.tag }}
         run: gh release edit "$TAG" --prerelease=false --draft=false --latest
 
+      - name: Dọn bản chờ cũ hơn
+        if: ${{ !inputs.xem_truoc && steps.chon.outputs.tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.chon.outputs.tag }}
+        run: |
+          CODE="${TAG##*-}"
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq ".[] | select(.prerelease and (.draft | not) and .tag_name != \"$TAG\" and ((.tag_name | capture(\"-(?<c>[0-9]+)$\").c | tonumber) <= $CODE)) | .tag_name" \
+            | while read -r t; do gh release delete "$t" --cleanup-tag --yes || true; done
+
 
       - name: Tóm tắt
         if: ${{ steps.chon.outputs.tag != '' }}
@@ -124,6 +135,9 @@ jobs:
             gh issue comment "$ISSUE" --body "Bản $TAG đã được công khai từ trước, không cần làm gì."
           else
             gh release edit "$TAG" --prerelease=false --draft=false --latest
+            CODE="${TAG##*-}"
+            gh api "repos/$GH_REPO/releases?per_page=100" --jq ".[] | select(.prerelease and (.draft | not) and .tag_name != \"$TAG\" and ((.tag_name | capture(\"-(?<c>[0-9]+)$\").c | tonumber) <= $CODE)) | .tag_name" \
+              | while read -r t; do gh release delete "$t" --cleanup-tag --yes || true; done
             gh issue comment "$ISSUE" --body "Đã công khai $TAG. Mã QR và trang tải đổi sau khoảng 1 đến 2 phút; máy đã cài sẽ thấy Có bản mới."
           fi
           gh issue close "$ISSUE" --reason completed
