@@ -1,6 +1,6 @@
 name: Phát hành bản cài tay
 
-run-name: ${{ github.event_name == 'issues' && github.event.issue.title || github.event_name == 'schedule' && 'Tự động theo Google Play' || format('{0}Phát hành {1}', inputs.xem_truoc && '[Xem trước] ' || '', inputs.tag || vars.BAN_CHO || 'bản chờ mới nhất') }}
+run-name: ${{ github.event_name == 'issues' && github.event.issue.title || format('{0}Phát hành {1}', inputs.xem_truoc && '[Xem trước] ' || '', inputs.tag || vars.BAN_CHO || 'bản chờ mới nhất') }}
 
 # Bản cài tay được đăng sẵn ở dạng "chờ". Workflow này công khai nó:
 # QR + trang tải đổi sang bản đó, máy đã cài hiện "Có bản mới".
@@ -12,8 +12,6 @@ run-name: ${{ github.event_name == 'issues' && github.event.issue.title || githu
 #   Hoặc Actions > "Phát hành bản cài tay" > Run workflow > Run workflow.
 #   Mặc định công khai bản chờ mới nhất. Muốn chọn bản khác thì nhập tag (vd v5.12.3-400570).
 #
-# TỰ ĐỘNG (tuỳ chọn): đặt biến PLAY_ENABLED=true và secret PLAY_JSON_KEY thì cứ 5 phút
-# workflow tự công khai bản đã phát hành đủ 100% trên Google Play.
 
 on:
   workflow_dispatch:
@@ -28,8 +26,6 @@ on:
         default: false
   issues:
     types: [opened]
-  schedule:
-    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
@@ -130,17 +126,3 @@ jobs:
             gh issue comment "$ISSUE" --body "Đã công khai $TAG. Mã QR và trang tải đổi sau khoảng 1 đến 2 phút; máy đã cài sẽ thấy Có bản mới."
           fi
           gh issue close "$ISSUE" --reason completed
-
-  tu-dong:
-    name: Tự công khai khi Google Play phát hành xong
-    if: github.event_name == 'schedule' && vars.PLAY_ENABLED == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install --quiet google-auth
-      - run: python scripts/promote_on_play.py
-        env:
-          PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
