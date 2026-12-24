@@ -19,6 +19,7 @@
 
 <a href="https://minhtung263.github.io/easypos-apk/"><img src="https://img.shields.io/badge/T%E1%BA%A2I%20EASYPOS-0074BD?style=for-the-badge&logo=android&logoColor=white" alt="Tải EasyPOS"></a>
 
+<sub>[Mở trang mã QR tự cập nhật số bản](https://minhtung263.github.io/easypos-apk/qr.html) (không cần tải lại khi phát hành bản mới).</sub><br>
 <sub>Quét bằng camera điện thoại. Mã luôn dẫn tới bản mới nhất nên không cần in lại.</sub>
 
 | Loại máy | Tên file tải về |

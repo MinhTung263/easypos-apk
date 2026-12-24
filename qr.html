@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mã QR tải EasyPOS</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f8fa;color:#1f2328}
+  h1{font-size:22px;margin:0 0 16px}
+  img{width:min(320px,80vw);border-radius:16px;box-shadow:0 2px 12px #0002;background:#fff}
+  .v{margin-top:18px;padding:8px 14px;border-radius:999px;background:#0074BD;color:#fff;font-weight:600}
+  .s{margin-top:8px;font-size:13px;color:#59636e}
+</style>
+</head>
+<body>
+<h1>Quét mã để tải EasyPOS</h1>
+<a href="./"><img src="qr-easypos.gif" alt="Mã QR tải EasyPOS"></a>
+<div class="v" id="v">Đang kiểm tra phiên bản…</div>
+<div class="s" id="s">Trang tự cập nhật khi có bản mới, không cần tải lại.</div>
+<script>
+(function () {
+  var last = null;
+  function load() {
+    fetch('https://api.github.com/repos/MinhTung263/easypos-apk/releases/latest', {cache: 'no-store'})
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel) return;
+        var name = String(rel.name || rel.tag_name).replace(/^EasyPOS\s*/, '');
+        document.getElementById('v').textContent = 'Mã QR đang tải bản ' + name;
+        var t = new Date().toLocaleTimeString('vi-VN');
+        document.getElementById('s').textContent = (last && last !== name ? 'Vừa có bản mới! ' : '') + 'Kiểm tra lúc ' + t + ' (tự cập nhật mỗi 60 giây)';
+        last = name;
+      }).catch(function () {});
+  }
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>
