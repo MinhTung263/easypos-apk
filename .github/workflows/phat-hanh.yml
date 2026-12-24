@@ -1,9 +1,11 @@
 name: Phát hành bản cài tay
 
-run-name: ${{ github.event_name == 'schedule' && 'Tự động theo Google Play' || format('Phát hành {0}{1}', inputs.tag || 'bản chờ mới nhất', inputs.xem_truoc && ' (xem trước)' || '') }}
+run-name: ${{ github.event_name == 'schedule' && 'Tự động theo Google Play' || format('{0}Phát hành {1}', inputs.xem_truoc && '[Xem trước] ' || '', inputs.tag || vars.BAN_CHO || 'bản chờ mới nhất') }}
 
 # Bản cài tay được đăng sẵn ở dạng "chờ". Workflow này công khai nó:
 # QR + trang tải đổi sang bản đó, máy đã cài hiện "Có bản mới".
+#
+# Tên mỗi lần chạy ghi rõ bản (lấy từ biến BAN_CHO do script đăng bản tự cập nhật).
 #
 # CÁCH DÙNG (trên điện thoại hoặc máy tính, sau khi bấm phát hành trên Play Console):
 #   Cách nhanh hơn: mở https://minhtung263.github.io/easypos-apk/phat-hanh.html (có nút Phát hành).
