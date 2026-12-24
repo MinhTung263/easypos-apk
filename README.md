@@ -52,7 +52,7 @@ Chỉ cần cài **một lần**. Khi có bản mới, EasyPOS tự báo trong a
 | Điện thoại, máy tính bảng, máy POS Android | Android 7.0 trở lên | Có sẵn |
 | Máy Android đời thấp | Dưới Android 7 | Bản riêng cho máy đời thấp |
 
-> Cần khoảng **300 MB** trống để tải và cài đặt.
+> Cần khoảng **250 MB** trống để tải và cài đặt.
 
 ## Câu hỏi thường gặp
 
