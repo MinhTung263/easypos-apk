@@ -1,6 +1,9 @@
 // Trang quản lý phát hành: liệt kê bản chờ, bấm Phát hành là công khai (PATCH Release).
 const REPO = 'MinhTung263/easypos-apk';
 const API = `https://api.github.com/repos/${REPO}`;
+// Tag vừa phát hành thành công: ẩn nút ngay (GitHub cập nhật chậm, tải lại danh sách có thể còn thấy "chờ").
+const released = new Set();
+
 const TOKEN_KEY = 'easypos_release_token';
 
 function parseReleases(list) {
@@ -47,7 +50,7 @@ if (typeof document !== 'undefined') {
       <div class="ver">${esc(v.name)} <small style="font-weight:600;color:var(--muted)">(build ${esc(v.code)})</small></div>
       <div class="meta">Đăng lúc ${date(r.created_at)}${sizeMb(r) ? ' · ' + sizeMb(r) : ''}</div>
       ${notes ? `<div class="notes"><b>Có gì mới:</b> ${esc(notes)}</div>` : ''}
-      ${live ? '' : `<button data-id="${r.id}" data-tag="${esc(r.tag_name)}">Phát hành bản ${esc(v.code)}</button><div class="msg" id="msg-${r.id}"></div>`}
+      ${(live || released.has(r.tag_name)) ? (released.has(r.tag_name) && !live ? '<div class="msg good">Đã phát hành, QR và thông báo cập nhật đổi sau 1 đến 2 phút.</div>' : '') : `<button data-id="${r.id}" data-tag="${esc(r.tag_name)}">Phát hành bản ${esc(v.code)}</button><div class="msg" id="msg-${r.id}"></div>`}
       <a class="link" href="${esc(r.html_url)}" target="_blank" rel="noopener">Xem trên GitHub</a>
     </div>`;
   }
@@ -91,6 +94,8 @@ if (typeof document !== 'undefined') {
         throw new Error('Token sai hoặc thiếu quyền. Bấm lại để nhập token mới.');
       }
       if (!res.ok) throw new Error(`Lỗi ${res.status}`);
+      released.add(tag);
+      btn.remove();
       msg.className = 'msg good';
       msg.textContent = 'Đã phát hành! QR và thông báo cập nhật đổi sau 1 đến 2 phút.';
       setTimeout(() => load().then(render), 2500);
