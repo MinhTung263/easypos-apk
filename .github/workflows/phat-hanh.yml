@@ -17,9 +17,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "▶ PHÁT HÀNH 5.12.3 (build 200002) · - Test build bản cài tay"
+        description: "▶ PHÁT HÀNH 5.12.3 (build 200337) · - Test build bản cài tay"
         required: false
-        default: "v5.12.3-200002"
+        default: "v5.12.3-200337"
       xem_truoc:
         description: "Chỉ xem trước, KHÔNG công khai"
         type: boolean
