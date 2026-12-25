@@ -13,23 +13,22 @@
 
 <br>
 
-### Quét mã để tải
+### Tải ứng dụng
 
-<a href="https://minhtung263.github.io/easypos-apk/"><img src="docs/qr-ring.svg" width="300" alt="Mã QR tải EasyPOS, tự chọn bản phù hợp với máy"></a>
+<a href="https://minhtung263.github.io/easypos-apk/"><img src="docs/qr-styled.svg" width="260" alt="Mã QR tải EasyPOS"></a>
 
 <!-- <br><img src="https://img.shields.io/github/v/release/MinhTung263/easypos-apk?display_name=release&label=M%C3%A3%20QR%20%C4%91ang%20t%E1%BA%A3i%20b%E1%BA%A3n&color=007AFF&cacheSeconds=120" alt="Phiên bản mã QR đang trỏ tới"> -->
 
-**Một mã QR cho mọi máy Android.** Trang tải tự nhận ra máy của bạn dùng Android đời nào và tải đúng bản.
+Quét mã bằng camera điện thoại hoặc bấm nút bên dưới. Hệ thống tự chọn phiên bản phù hợp với thiết bị.
 
 <a href="https://minhtung263.github.io/easypos-apk/"><img src="https://img.shields.io/badge/T%E1%BA%A2I%20EASYPOS-007AFF?style=for-the-badge&logo=android&logoColor=white" alt="Tải EasyPOS"></a>
 
-<sub>[Mở trang mã QR tự cập nhật số bản](https://minhtung263.github.io/easypos-apk/qr.html) (không cần tải lại khi phát hành bản mới).</sub><br>
-<sub>Quét bằng camera điện thoại. Mã luôn dẫn tới bản mới nhất nên không cần in lại.</sub>
+<sub>Mã QR luôn trỏ tới phiên bản mới nhất, không cần in lại khi phát hành bản mới. [Xem trang mã QR](https://minhtung263.github.io/easypos-apk/qr.html)</sub>
 
-| Loại máy | Tên file tải về |
+| Thiết bị | Tệp cài đặt |
 |:---:|:---:|
-| Android 7.0 trở lên (điện thoại, máy tính bảng, máy POS) | `EasyPOS-v<phiên bản>-<mã>.apk` |
-| Máy Android đời thấp (dưới Android 7) | `EasyPOS-v<phiên bản>-<mã>-legacy.apk` |
+| Android 7.0 trở lên: điện thoại, máy tính bảng, máy POS | `EasyPOS-v<phiên bản>-<mã>.apk` |
+| Android dưới 7.0 | `EasyPOS-v<phiên bản>-<mã>-legacy.apk` |
 
 </div>
 
@@ -39,46 +38,46 @@
 
 | Bước | Thao tác |
 |:---:|---|
-| **1** | Quét mã QR (hoặc bấm nút **Tải EasyPOS**). Trang tải tự chọn đúng bản cho máy. |
-| **2** | Mở file `.apk` vừa tải (trong thông báo hoặc thư mục *Tải xuống*). |
-| **3** | Nếu máy hỏi, bật **Cho phép cài ứng dụng từ nguồn này** rồi quay lại bấm **Cài đặt**. |
-| **4** | Mở EasyPOS và đăng nhập như bình thường. |
+| **1** | Quét mã QR hoặc bấm **Tải EasyPOS**. Hệ thống tự chọn đúng phiên bản cho thiết bị. |
+| **2** | Mở tệp `.apk` vừa tải từ thông báo hoặc thư mục *Tải xuống*. |
+| **3** | Khi hệ thống yêu cầu, bật **Cho phép cài ứng dụng từ nguồn này**, sau đó chọn **Cài đặt**. |
+| **4** | Mở EasyPOS và đăng nhập bằng tài khoản hiện có. |
 
 ## Cập nhật
 
-Chỉ cần cài **một lần**. Khi có bản mới, EasyPOS tự báo trong app:
+Bạn chỉ cần cài đặt một lần. Khi có phiên bản mới, EasyPOS sẽ thông báo ngay trong ứng dụng:
 
-- Hiện thông báo **Có bản cập nhật mới**. Bấm **Cập nhật**, app tải ngầm, bạn vẫn dùng bình thường.
-- Chọn **Để sau** thì vào **Cài đặt**, dòng phiên bản EasyPOS có chữ **Có bản mới**, bấm vào để cập nhật.
-- Tải xong, bấm **Cài đặt** ở màn hình hệ thống. Dữ liệu của bạn được giữ nguyên.
+- Chọn **Cập nhật** tại thông báo **Có bản cập nhật mới**. Ứng dụng tải xuống nền, bạn vẫn sử dụng bình thường.
+- Nếu chọn **Để sau**, bạn có thể cập nhật bất cứ lúc nào tại **Cài đặt**, mục phiên bản EasyPOS (có nhãn **Có bản mới**).
+- Sau khi tải xong, xác nhận **Cài đặt** trên màn hình hệ thống. Dữ liệu được giữ nguyên.
 
 ## Yêu cầu thiết bị
 
 | Thiết bị | Hệ điều hành | Trạng thái |
 |---|---|---|
-| Điện thoại, máy tính bảng, máy POS Android | Android 7.0 trở lên | Có sẵn |
-| Máy Android đời thấp | Dưới Android 7 | Bản riêng cho máy đời thấp |
+| Điện thoại, máy tính bảng, máy POS | Android 7.0 trở lên | Hỗ trợ |
+| Thiết bị Android đời thấp | Dưới Android 7.0 | Có phiên bản riêng |
 
-> Cần khoảng **120 MB** trống để tải và cài đặt.
+> Dung lượng trống khuyến nghị: **120 MB** trở lên.
 
 ## Câu hỏi thường gặp
 
 <details>
-<summary><b>Máy báo "không cài được ứng dụng từ nguồn không xác định"?</b></summary>
+<summary><b>Thiết bị báo không cho cài ứng dụng từ nguồn không xác định?</b></summary>
 
-Vào **Cài đặt → Ứng dụng → Quyền đặc biệt → Cài ứng dụng không rõ nguồn** (tên có thể khác tùy máy), chọn trình duyệt hoặc ứng dụng Files bạn dùng để mở file APK rồi bật **Cho phép**.
+Vào **Cài đặt → Ứng dụng → Quyền đặc biệt → Cài ứng dụng không rõ nguồn** (tên mục có thể khác tùy thiết bị), chọn trình duyệt hoặc ứng dụng quản lý tệp dùng để mở tệp APK, rồi bật **Cho phép**.
 </details>
 
 <details>
-<summary><b>Bản này có ghi đè được bản cài từ CH Play không?</b></summary>
+<summary><b>Có thể cài đè lên bản từ CH Play không?</b></summary>
 
-Có thể, nếu hai bản cùng chữ ký và bản cài sau có số phiên bản cao hơn. Khi bị từ chối, hãy gỡ bản cũ rồi cài lại, nhớ sao lưu dữ liệu trước.
+Được, nếu hai bản có cùng chữ ký và bản cài sau có số phiên bản cao hơn. Trường hợp hệ thống từ chối, hãy sao lưu dữ liệu, gỡ bản cũ rồi cài lại.
 </details>
 
 <details>
-<summary><b>Tôi cần bản cũ hơn?</b></summary>
+<summary><b>Làm thế nào để tải phiên bản cũ hơn?</b></summary>
 
-Xem danh sách tại [Releases](https://github.com/MinhTung263/easypos-apk/releases). Mỗi bản có file riêng, tên có kèm số phiên bản (dạng `EasyPOS-v<phiên bản>-<mã>.apk`), nên các lần tải không bị trùng tên.
+Truy cập trang [Releases](https://github.com/MinhTung263/easypos-apk/releases). Mỗi phiên bản có tệp riêng, tên tệp kèm số phiên bản (`EasyPOS-v<phiên bản>-<mã>.apk`) để dễ phân biệt.
 </details>
 
 ---
