@@ -95,6 +95,22 @@
   .scan .qr img{border-radius:4px}
   .scan.ok .rings circle{stroke:var(--green)}
   .scan .tick{width:84px;height:84px;margin:-42px 0 0 -42px}
+
+  /* ===== Bản cuối: thẻ QR viền sáng chuyển màu ===== */
+  @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+  .scan{width:min(300px,76vw);aspect-ratio:1;border-radius:38px;background:none;box-shadow:none;margin:8px auto 4px;isolation:isolate}
+  .scan .rings,.scan i{display:none}
+  .scan::before,.scan::after{content:"";position:absolute;inset:-4px;border-radius:42px;z-index:-1;
+    background:conic-gradient(from var(--a),#0a84ff,#bf5af2,#ff6482,#ff9f0a,#30d158,#0a84ff);animation:turn 6s linear infinite;transition:opacity .4s}
+  .scan::after{inset:-2px;filter:blur(26px);opacity:.55;z-index:-2}
+  @keyframes turn{to{--a:360deg}}
+  .scan .qr{left:0;top:0;width:100%;height:100%;transform:none;padding:20px;border-radius:38px;background:#fff;
+    box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06)}
+  .scan .qr img{width:100%;height:100%;object-fit:contain;border-radius:0}
+  .scan.ok::before,.scan.ok::after{animation:none;background:conic-gradient(#30d158,#7be495,#30d158)}
+  .scan .tick{width:84px;height:84px;margin:-42px 0 0 -42px;z-index:2}
+  .scan:active{transform:scale(.985);transition:transform .15s}
+  @media (prefers-reduced-motion:reduce){.scan::before,.scan::after{animation:none}}
 </style>
 </head>
 <body>
