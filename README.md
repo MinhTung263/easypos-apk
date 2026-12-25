@@ -15,7 +15,7 @@
 
 ### Tải ứng dụng
 
-<a href="https://minhtung263.github.io/easypos-apk/"><img src="docs/qr-styled.svg" width="260" alt="Mã QR tải EasyPOS"></a>
+<a href="https://minhtung263.github.io/easypos-apk/"><img src="docs/qr-styled.svg?v=3" width="260" alt="Mã QR tải EasyPOS"></a>
 
 <!-- <br><img src="https://img.shields.io/github/v/release/MinhTung263/easypos-apk?display_name=release&label=M%C3%A3%20QR%20%C4%91ang%20t%E1%BA%A3i%20b%E1%BA%A3n&color=007AFF&cacheSeconds=120" alt="Phiên bản mã QR đang trỏ tới"> -->
 
