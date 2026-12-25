@@ -19,11 +19,11 @@
 
 <!-- <br><img src="https://img.shields.io/github/v/release/MinhTung263/easypos-apk?display_name=release&label=M%C3%A3%20QR%20%C4%91ang%20t%E1%BA%A3i%20b%E1%BA%A3n&color=007AFF&cacheSeconds=120" alt="Phiên bản mã QR đang trỏ tới"> -->
 
-Quét mã bằng camera điện thoại hoặc bấm nút bên dưới. Hệ thống tự chọn phiên bản phù hợp với thiết bị.
+Quét mã QR bằng camera điện thoại hoặc chọn **Tải EasyPOS** để tải xuống. Hệ thống tự động cung cấp phiên bản tương thích với thiết bị của bạn.
 
 <a href="https://minhtung263.github.io/easypos-apk/"><img src="https://img.shields.io/badge/T%E1%BA%A2I%20EASYPOS-007AFF?style=for-the-badge&logo=android&logoColor=white" alt="Tải EasyPOS"></a>
 
-<sub>Mã QR luôn trỏ tới phiên bản mới nhất, không cần in lại khi phát hành bản mới. [Xem trang mã QR](https://minhtung263.github.io/easypos-apk/qr.html)</sub>
+<sub>Mã QR luôn dẫn đến phiên bản mới nhất, không cần in lại khi có bản cập nhật. [Mở trang mã QR](https://minhtung263.github.io/easypos-apk/qr.html)</sub>
 
 | Thiết bị | Tệp cài đặt |
 |:---:|:---:|
