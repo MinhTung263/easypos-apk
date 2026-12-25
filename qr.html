@@ -111,6 +111,14 @@
   .scan .tick{width:84px;height:84px;margin:-42px 0 0 -42px;z-index:2}
   .scan:active{transform:scale(.985);transition:transform .15s}
   @media (prefers-reduced-motion:reduce){.scan::before,.scan::after{animation:none}}
+
+  .dl{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;max-width:300px;padding:14px 20px;border-radius:999px;
+    background:linear-gradient(180deg,#3d9bff,#007aff);color:#fff;font-size:17px;font-weight:600;text-decoration:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(0,122,255,.38);transition:transform .15s,filter .15s}
+  .dl:hover{filter:brightness(1.06)} .dl:active{transform:scale(.97)}
+  .dl svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .url{display:block;margin-top:12px;font-size:13px;color:var(--muted);text-decoration:none}
+  .url:hover{color:var(--blue)}
 </style>
 </head>
 <body>
@@ -123,6 +131,10 @@
     <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
   </a>
   <div class="v" id="v">Đang kiểm tra…</div>
+  <a class="dl" href="./">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Tải EasyPOS
+  </a>
+  <a class="url" href="./">minhtung263.github.io/easypos-apk</a>
   <div class="s" id="s"></div>
 </main>
 <script>
