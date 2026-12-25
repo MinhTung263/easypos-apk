@@ -121,6 +121,11 @@
   .url:hover{color:var(--blue)}
   .scan .qr{padding:6px}
   .scan .qr img{border-radius:30px}
+
+  /* ===== Bản gọn: thẻ trắng, viền mảnh ===== */
+  .scan::before{inset:0;border-radius:38px;z-index:-1;animation:none;background:none;box-shadow:0 0 0 1px rgba(60,60,67,.14),0 18px 44px rgba(0,0,0,.14)}
+  .scan::after{display:none}
+  .scan.ok::before{box-shadow:0 0 0 2px #30d158,0 18px 44px rgba(48,209,88,.3);background:none}
 </style>
 </head>
 <body>
